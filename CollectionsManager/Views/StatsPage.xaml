@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.StatsPage"
+             BackgroundColor="DarkBlue">
+
+    <Grid RowDefinitions="*,Auto,*"
+          ColumnDefinitions="*,Auto,*">
+        <VerticalStackLayout Grid.Row="1"
+                             Grid.Column="1">
+            <Label Text="{Binding CollectionName}"
+                   FontSize="60"
+                   TextColor="White"
+                   FontAttributes="Bold"/>
+            
+            <HorizontalStackLayout Spacing="40">
+                <Label Text="Total items:"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+                <Label Text="{Binding TotalItems}"
+                       TextColor="White"
+                       FontSize="30"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout Spacing="40">
+                <Label Text="Sold items:" 
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="30"/>
+                <Label Text="{Binding SoldItems}" 
+                       TextColor="White"
+                       FontSize="30"/>
+            </HorizontalStackLayout>
+            
+            <HorizontalStackLayout Spacing="40">
+                <Label Text="Unsold items:" 
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="30"/>
+                <Label Text="{Binding UnsoldItems}" 
+                       TextColor="White"
+                       FontSize="30"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

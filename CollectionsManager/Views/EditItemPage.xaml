@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.EditItemPage"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             xmlns:local="clr-namespace:CollectionsManager.Views.TemplateSelectors"
+             BackgroundColor="DarkBlue">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <DataTemplate x:Key="EntryTemplate">
+                <VerticalStackLayout>
+                    <Label Text="{Binding Name}"
+                           TextColor="White"
+                           FontSize="25"/>
+                    <Entry BackgroundColor="Green"
+                           TextColor="White"
+                           Text="{Binding Value}"
+                           WidthRequest="100"/>
+                </VerticalStackLayout>
+            </DataTemplate>
+
+            <DataTemplate x:Key="PickerTemplate">
+                <VerticalStackLayout>
+                    <Label Text="{Binding Name}"
+                           TextColor="White"
+                           FontSize="25"/>
+                    <Picker ItemsSource="{Binding Options}"
+                            SelectedItem="{Binding Value}"
+                            BackgroundColor="Green"
+                            TextColor="White"
+                            WidthRequest="100"/>
+                </VerticalStackLayout>
+            </DataTemplate>
+
+            <local:AdditionalInfoTemplateSelector x:Key="InfoSelector"
+                                                  EntryTemplate="{StaticResource EntryTemplate}"
+                                                  PickerTemplate="{StaticResource PickerTemplate}"/>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ContentPage.BindingContext>
+        <viewModels:ItemViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+          ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+          RowSpacing="40"
+          ColumnSpacing="20"
+          Padding="20">
+        <Label Text="Edit info about:"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="0"
+               Grid.Column="0"/>
+        <Label Text="{Binding Name}"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="0"
+               Grid.Column="1"/>
+
+        <Label Text="Name:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               VerticalOptions="End"
+               Grid.Row="1"
+               Grid.Column="0"/>
+        <Entry Text="{Binding Name}"
+               TextColor="White"
+               BackgroundColor="Green"
+               VerticalOptions="End"
+               Grid.Row="1"
+               Grid.Column="1"/>
+
+        <Label Text="State:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="2"
+               Grid.Column="0"/>
+        <Picker SelectedItem="{Binding State}"
+                BackgroundColor="Green"
+                TextColor="White"
+                Grid.Row="2"
+                Grid.Column="1">
+            <Picker.Items>
+                <x:String>New</x:String>
+                <x:String>Old</x:String>
+                <x:String>Used</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Label Text="Opinion:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="3"
+               Grid.Column="0"/>
+        <Entry Text="{Binding Opinion}"
+               TextColor="White"
+               WidthRequest="300"
+               BackgroundColor="Green"
+               Grid.Row="3"
+               Grid.Column="1"/>
+
+        <Label Text="Is sold:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="4"
+               Grid.Column="0"/>
+        <Picker SelectedItem="{Binding IsSoldText}"
+                TextColor="White"
+                BackgroundColor="Green"
+                Grid.Column="1"
+                Grid.Row="4">
+            <Picker.Items>
+                <x:String>Yes</x:String>
+                <x:String>No</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <Label Text="Image:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="1"
+               Grid.Column="2"/>
+        <Image Source="{Binding Image}"
+               HeightRequest="320"
+               Aspect="AspectFit"
+               Grid.Row="1"
+               Grid.RowSpan="4"
+               Grid.Column="3"/>
+        <Button Text="➕ Add another image"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                Grid.Row="1"
+                Grid.Column="4"
+                Command="{Binding AddImageCommand}"/>
+
+        <Label Text="Additional info"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="5"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"/>
+
+        <CollectionView ItemsSource="{Binding Additionals}"
+                        ItemTemplate="{StaticResource InfoSelector}"
+                        Grid.Row="6"
+                        Grid.ColumnSpan="3">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+        </CollectionView>
+
+        <Button Text="📝 Save changes"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                VerticalOptions="End"
+                Grid.Column="3"
+                Grid.ColumnSpan="2"
+                Grid.Row="6"
+                Command="{Binding EditItemCommand}"/>
+    </Grid>
+</ContentPage>

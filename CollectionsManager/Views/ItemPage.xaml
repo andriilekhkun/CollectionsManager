@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.ItemPage"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             BackgroundColor="DarkBlue">
+
+    <ContentPage.BindingContext>
+        <viewModels:ItemViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+          ColumnDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="40"
+          ColumnSpacing="20"
+          Padding="20">
+        <Label Text="Info about:"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="0"
+               Grid.Column="0"/>
+        <Label Text="{Binding Name}"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="0"
+               Grid.Column="1"/>
+
+        <Label Text="Name:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               VerticalOptions="End"
+               Grid.Row="1"
+               Grid.Column="0"/>
+        <Label Text="{Binding Name}"
+               TextColor="White"
+               FontSize="25"
+               VerticalOptions="End"
+               Grid.Row="1"
+               Grid.Column="1"/>
+
+        <Label Text="State:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="2"
+               Grid.Column="0"/>
+        <Label Text="{Binding State}"
+               TextColor="White"
+               FontSize="25"
+               Grid.Row="2"
+               Grid.Column="1"/>
+
+        <Label Text="Opinion:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="3"
+               Grid.Column="0"/>
+        <Label Text="{Binding Opinion}"
+               TextColor="White"
+               FontSize="25"
+               WidthRequest="300"
+               Grid.Row="3"
+               Grid.Column="1"/>
+
+        <Label Text="Is sold:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="4"
+               Grid.Column="0"/>
+        <Label Text="{Binding IsSoldText}"
+               TextColor="White"
+               FontSize="25"
+               Grid.Row="4"
+               Grid.Column="1"/>
+
+        <Label Text="Image:"
+               TextColor="White"
+               FontSize="25"
+               FontAttributes="Bold"
+               Grid.Row="1"
+               Grid.Column="2"/>
+        <Image Source="{Binding Image}"
+               HeightRequest="320"
+               Aspect="AspectFit"
+               Grid.Row="1"
+               Grid.RowSpan="4"
+               Grid.Column="3"/>
+
+        <Label Text="Additional info"
+               TextColor="White"
+               FontSize="40"
+               Grid.Row="5"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"/>
+
+        <CollectionView ItemsSource="{Binding Additionals}"
+                        Grid.Row="6"
+                        Grid.ColumnSpan="4">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:AdditionalInfoViewModel">
+                    <HorizontalStackLayout>
+                        <Label Text="{Binding Name}"
+                               TextColor="White"
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"
+                               Margin="0,0,-18,0"/>
+                        <Label Text=":"
+                               TextColor="White"
+                               FontSize="25"
+                               Margin="20"/>
+                        <Label Text="{Binding Value}"
+                               TextColor="White"
+                               FontSize="25"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

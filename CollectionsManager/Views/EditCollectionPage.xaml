@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.EditCollectionPage"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             Title=""
+             BackgroundColor="DarkBlue">
+
+    <ContentPage.BindingContext>
+        <viewModels:CollectionViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid ColumnDefinitions="Auto,Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*"
+          RowSpacing="20"
+          ColumnSpacing="20"
+          Padding="20">
+        <Label Text="{Binding Name}"
+               FontSize="50"
+               TextColor="White"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+               Grid.Row="0"/>
+        <HorizontalStackLayout Grid.Row="0"
+                               Grid.Column="2"
+                               HorizontalOptions="End">
+            <Button Text="◀️ Go to Previous Page"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Command="{Binding GoToPreviousCommand}"/>
+            <Button Text="◀️ Go to Main"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Command="{Binding GoToMainCommand}"
+                    Margin="10,0,10,0"/>
+            <Button Text="📝 Save Changes"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Command="{Binding SaveChangesCommand}"/>
+        </HorizontalStackLayout>
+
+        <Label Text="Editing info: "
+               FontSize="30"
+               TextColor="White"
+               Grid.Column="0"
+               Grid.Row="1"/>
+
+        <Label Text="Name:"
+               TextColor="White"
+               FontSize="25"
+               Grid.Column="0"
+               Grid.Row="2"/>
+        <Entry Text="{Binding Name}"
+               TextColor="White"
+               BackgroundColor="Green"
+               MaximumWidthRequest="350"
+               Grid.Column="1"
+               Grid.Row="2"/>
+
+        <Label Text="Description:"
+               TextColor="White"
+               FontSize="25"
+               Grid.Column="0"
+               Grid.Row="3"/>
+        <Editor Text="{Binding Description}"
+                TextColor="White"
+                BackgroundColor="Green"
+                WidthRequest="350"
+                AutoSize="TextChanges"
+                Grid.Column="1"
+                Grid.Row="3"/>
+
+        <Label Text="Editing list of items:"
+               TextColor="White"
+               FontSize="30"
+               Margin="0,20,0,0"
+               Grid.Row="4"
+               Grid.Column="0"/>
+
+        <Button Text="➕ Add new item"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                Grid.Row="5"
+                Command="{Binding GoToAddItemCommand}"/>
+
+        <Label Text="Add new column of data to items"
+               TextColor="White"
+               FontSize="30"
+               Grid.Column="0"
+               Grid.ColumnSpan="2"
+               Grid.Row="6"/>
+
+        <VerticalStackLayout Grid.Column="0"
+                             Grid.Row="7">
+            <Label Text="Name"
+                   TextColor="White"
+                   Margin="0,0,0,6"/>
+            <Entry Text="{Binding ColumnName}"
+                   Placeholder="Name..."
+                   PlaceholderColor="LightGray"
+                   BackgroundColor="Green"
+                   TextColor="White"/>
+        </VerticalStackLayout>
+
+        <Picker x:Name="typePicker"
+                BackgroundColor="Green"
+                TitleColor="White"
+                Title="Data Type"
+                SelectedItem="{Binding ColumnDataType}"
+                TextColor="White"
+                Grid.Column="1"
+                Grid.Row="7"
+                SelectedIndexChanged="typePicker_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>Text</x:String>
+                <x:String>Number</x:String>
+                <x:String>Enumerator</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <HorizontalStackLayout Grid.Column="0"
+                               Grid.Row="8"
+                               HorizontalOptions="Center">
+            <Entry x:Name="setEnumEntry"
+                   Placeholder="Items of enumerator..."
+                   Text="{Binding ItemsOfEnumerator}"
+                   BackgroundColor="LightGray"
+                   PlaceholderColor="Gray"
+                   TextColor="White"
+                   Margin="0,0,10,0"
+                   IsEnabled="False"/>
+            <Button Text="ℹ️"
+                    Padding="0"
+                    BackgroundColor="DarkGreen"
+                    Command="{Binding ShowWrittingRulesCommand}"/>
+        </HorizontalStackLayout>
+        
+        <Button Text="➕ Add new column of data"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                Grid.Column="1"
+                Grid.Row="8"
+                Command="{Binding AddNewColumnCommand}"/>
+
+        <CollectionView x:Name="itemsCollection"
+                        ItemsSource="{Binding Items}"
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        Grid.RowSpan="8">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ItemViewModel">
+                    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto"
+                          ColumnDefinitions="Auto,Auto"
+                          BackgroundColor="Khaki"
+                          RowSpacing="10"
+                          ColumnSpacing="10"
+                          Padding="20">
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsSold}"
+                                         Value="True">
+                                <Setter Property="BackgroundColor" Value="LightGray"/>
+                            </DataTrigger>
+
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsSold}"
+                                         Value="False">
+                                <Setter Property="BackgroundColor" Value="LightGreen"/>
+                            </DataTrigger>
+                        </Grid.Triggers>
+                        
+                        <Label Text="{Binding Name}"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"/>
+                        <Image Source="{Binding Image}"
+                               HeightRequest="180"
+                               WidthRequest="267"
+                               Aspect="AspectFit"
+                               Grid.Row="1"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"
+                               HorizontalOptions="Center"/>
+                        <Label Text="{Binding Opinion}"
+                               TextColor="Black"
+                               Grid.Row="2"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"/>
+                        
+                        <Button Text="✏️ Edit info"
+                                BackgroundColor="DarkGreen"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Grid.Row="4"
+                                Command="{Binding GoToEditInfoCommand}"/>
+                        <Button BackgroundColor="DarkGreen"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                Command="{Binding CheckAsSoldOrUnsoldCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding IsSold}"
+                                             Value="True">
+                                    <Setter Property="Text" Value="🛒 Check as unsold"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding IsSold}"
+                                             Value="False">
+                                    <Setter Property="Text" Value="🛒 Check as sold"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <Button Text="🗑️ Delete item"
+                                TextColor="White"
+                                BackgroundColor="Red"
+                                FontAttributes="Bold"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Grid.Row="5"
+                                Command="{Binding DeleteItemCommand}"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

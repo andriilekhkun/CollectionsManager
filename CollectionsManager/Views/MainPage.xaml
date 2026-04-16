@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.MainPage"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             Title=""
+             BackgroundColor="DarkBlue">
+
+    <ContentPage.BindingContext>
+        <viewModels:CollectionsViewModel/>
+    </ContentPage.BindingContext>
+    
+    <Grid RowDefinitions="Auto,Auto,*"
+          ColumnDefinitions="Auto,*,Auto,Auto"
+          ColumnSpacing="10"
+          Padding="20">
+        <Label Text="Welcome to collections manager!"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="White"
+               Grid.Row="0"
+               Grid.Column="0"/>
+        <Entry Text="{Binding CollectionNameToAdd}"
+               Placeholder="Enter collection's name..."
+               PlaceholderColor="White"
+               BackgroundColor="Green"
+               TextColor="White"
+               Grid.Row="0"
+               Grid.Column="2"/>
+        <Button Text="➕ Add new collection"
+                HorizontalOptions="End"
+                BackgroundColor="DarkGreen"
+                TextColor="White"
+                Grid.Row="0"
+                Grid.Column="3"
+                Command="{Binding AddNewCollectionCommand}"/>
+
+        <Label Text="Your collections:"
+               FontSize="25"
+               FontAttributes="Bold"
+               Margin="20,20,0,0"
+               TextColor="White"
+               Grid.Row="1"
+               Grid.Column="0"
+               Grid.ColumnSpan="4"/>
+
+        <CollectionView x:Name="collectionsCollectionHellYeah"
+                        ItemsSource="{Binding AllCollections}"
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4"
+                        Margin="20,20,20,50">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="5"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:CollectionViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                          BackgroundColor="LightGreen"
+                          ColumnSpacing="10"
+                          Padding="10">
+                        <Label Text="{Binding Name}"
+                               VerticalTextAlignment="Center"
+                               Padding="10,0,0,0"
+                               FontSize="20"
+                               TextColor="Black"
+                               Grid.Column="0"/>
+
+                        <Button Text="Show details ➡️"
+                                BackgroundColor="DarkGreen"
+                                TextColor="White"
+                                Grid.Column="2"
+                                Command="{Binding GoToSeeDetailsCommand}"/>
+
+                        <Button Text="🗑️"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                Grid.Column="3"
+                                Command="{Binding DeleteCollectionCommand}"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+        <!-- <Image
+                Source="dotnet_bot.png"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a hovercraft number nine" /> -->
+
+</ContentPage>

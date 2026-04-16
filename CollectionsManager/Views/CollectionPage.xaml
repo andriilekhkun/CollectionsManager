@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionsManager.Views.CollectionPage"
+             xmlns:viewModels="clr-namespace:CollectionsManager.ViewModels"
+             Title=""
+             BackgroundColor="DarkBlue">
+
+    <ContentPage.BindingContext>
+        <viewModels:CollectionViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid ColumnDefinitions="500,*,Auto"
+          RowDefinitions="Auto,Auto,*,Auto,*"
+          ColumnSpacing="20"
+          Padding="20">
+        <Label Text="{Binding Name}"
+               TextColor="White"
+               FontSize="40"
+               FontAttributes="Bold"
+               Grid.Column="0"
+               Grid.Row="0"/>
+        <Button Text="✏️ Edit collection"
+                TextColor="White"
+                BackgroundColor="DarkGreen"
+                Grid.Column="2"
+                Grid.Row="0"
+                Command="{Binding GoToEditCollectionCommand}"/>
+
+        <Label Text="Your items:"
+               TextColor="White"
+               FontSize="30"
+               Grid.Column="1"
+               Grid.Row="2"
+               VerticalTextAlignment="End"
+               Margin="0,0,0,20"/>
+
+        <VerticalStackLayout Grid.Row="3">
+            <Label Text="Collection details:"
+                   TextColor="White"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,25"/>
+            <HorizontalStackLayout>
+                <Label Text="Created at:"
+                       TextColor="White"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       Margin="0,0,20,0"/>
+                <Label Text="{Binding CreationDate}"
+                       TextColor="White"
+                       FontSize="25"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Label Text="Description:"
+                       TextColor="WHite"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       Margin="0,0,20,0"/>
+                <Label Text="{Binding Description}"
+                       WidthRequest="300"
+                       TextColor="White"
+                       FontSize="25"/>
+            </HorizontalStackLayout>
+
+            <Button Text="📊 Generate stats for collection"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    HorizontalOptions="Center"
+                    Margin="0,20,0,0"
+                    Command="{Binding GenerateStatsCommand}"/>
+
+            <HorizontalStackLayout Margin="0,20,0,0"
+                                   HorizontalOptions="Center">
+                <Button Text="⤴️ Export items"
+                        BackgroundColor="Orange"
+                        Margin="0,0,20,0"
+                        Command="{Binding ExportDataCommand}"/>
+                <Button Text="⤵️ Import items"
+                        BackgroundColor="YellowGreen"
+                        Command="{Binding ImportDataCommand}"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="itemsCollection"
+                        ItemsSource="{Binding Items}"
+                        Grid.Column="1"
+                        Grid.Row="3"
+                        Grid.ColumnSpan="2"
+                        HorizontalScrollBarVisibility="Always">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="20"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ItemViewModel">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="Auto,Auto"
+                          RowSpacing="10"
+                          ColumnSpacing="10"
+                          Padding="20">
+
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsSold}"
+                                         Value="True">
+                                <Setter Property="BackgroundColor" Value="LightGray"/>
+                            </DataTrigger>
+
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsSold}"
+                                         Value="False">
+                                <Setter Property="BackgroundColor" Value="LightGreen"/>
+                            </DataTrigger>
+                        </Grid.Triggers>
+
+                        <Label Text="{Binding Name}"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               TextColor="Black"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"/>
+                        <Image Source="{Binding Image}"
+                               HeightRequest="185"
+                               WidthRequest="267"
+                               Aspect="AspectFit"
+                               Grid.Row="1"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"/>
+                        <Label Text="{Binding Opinion}"
+                               TextColor="Black"
+                               Grid.Row="2"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"/>
+                        <Button Text="ℹ️ See info"
+                                BackgroundColor="DarkGreen"
+                                TextColor="White"
+                                Grid.Row="3"
+                                Command="{Binding GoToSeeInfoCommand}"/>
+                        <Button BackgroundColor="DarkGreen"
+                                TextColor="White"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Command="{Binding CheckAsSoldOrUnsoldCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding IsSold}"
+                                             Value="True">
+                                    <Setter Property="Text" Value="🛒 Check as unsold"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding IsSold}"
+                                             Value="False">
+                                    <Setter Property="Text" Value="🛒 Check as sold"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
